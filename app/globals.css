@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────
+   CSS Custom Properties
+   ───────────────────────────────────────── */
+:root {
+  --color-navy: #0f1923;
+  --color-navy-mid: #162234;
+  --color-amber: #c8902a;
+  --color-amber-light: #e5a93d;
+  --color-cream: #f8f3ec;
+  --color-cream-dark: #ede6db;
+}
+
+/* ─────────────────────────────────────────
+   Base resets + scroll behavior
+   ───────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-navy);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─────────────────────────────────────────
+   Scroll-triggered animation helpers
+   Usage: add class="reveal" to elements,
+   JS observer will add "revealed" class
+   ───────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+
+/* ─────────────────────────────────────────
+   Diagonal section divider (hero bottom)
+   ───────────────────────────────────────── */
+.diagonal-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+}
+
+.diagonal-bottom-reverse {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 88%);
+}
+
+/* ─────────────────────────────────────────
+   Amber underline reveal on headings
+   ───────────────────────────────────────── */
+.amber-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.amber-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background-color: var(--color-amber);
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.amber-underline:hover::after,
+.revealed .amber-underline::after {
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────
+   Phone number link styling
+   ───────────────────────────────────────── */
+a[href^="tel"] {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ─────────────────────────────────────────
+   Custom form focus styles
+   ───────────────────────────────────────── */
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-amber);
+  box-shadow: 0 0 0 3px rgba(200, 144, 42, 0.15);
+}
+
+/* ─────────────────────────────────────────
+   Star rating visual
+   ───────────────────────────────────────── */
+.stars {
+  color: var(--color-amber);
+  letter-spacing: 0.05em;
+}
+
+/* ─────────────────────────────────────────
+   Noise texture overlay for hero depth
+   ───────────────────────────────────────── */
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* ─────────────────────────────────────────
+   Review ticker marquee animation
+   ───────────────────────────────────────── */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  animation: ticker 45s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* ─────────────────────────────────────────
+   Scrollbar styling (Webkit)
+   ───────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-amber);
+  border-radius: 4px;
+}
